@@ -74,18 +74,19 @@ function setupSharing() {
     const items = deck.filter(({value}) => choices[value.id])
       .map(({value}) => ({value, group: choices[value.id]}));
     link.value = items.length ? encodeSnapshot(items) : '';
-    link.hidden = true;
+    link.hidden = !items.length;
     native.disabled = copy.disabled = !items.length;
     $('#sharing p').hidden = !items.length;
     feedback.textContent = items.length ? '' : 'Sort a value first, then come back to share it.';
     dialog.showModal();
+    link.scrollTop = 0;
   };
+  link.onclick = () => link.select();
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(link.value);
       feedback.textContent = 'Link copied';
     } catch {
-      link.hidden = false;
       link.focus();
       link.select();
       feedback.textContent = 'Copy the selected link to share it.';

@@ -101,7 +101,7 @@ dialog .close { position: absolute; top: 15px; right: 15px; width: 40px }
 #explore { display: inline-flex; align-items: center; min-height: 42px; border-radius: 30px; text-decoration: none; font-weight: 500 }
 #sharing { width: min(94%, 480px) }
 #sharing p { margin: 12px 0 }
-#link { width: 100%; margin-top: 12px; padding: 8px }
+#link { field-sizing: content; max-height: 8em; resize: none; background: var(--paper); overflow-wrap: anywhere; font-size: 14px }
 #feedback { margin: 10px 0; color: var(--green); font-size: 14px }
 #sharing .actions { margin-top: 18px; gap: 12px }
 .actions { justify-content: flex-end; gap: 24px }
