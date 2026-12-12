@@ -24,23 +24,25 @@ header .row { height: 76px; gap: 30px }
 .brand { margin-right: auto; gap: 11px; text-decoration: none; font: 24px var(--serif); letter-spacing: -.85px; -webkit-text-stroke: .4px }
 .outline { border: 1px solid #a8b9ae; padding: 0 17px; color: var(--green) }
 .outline:hover { background: #edf2e9 }
-.hero { position: relative; isolation: isolate; background: #f3f4e9; overflow: hidden }
+.hero { position: relative; isolation: isolate; background: #112d39; color: #fff6df; overflow: hidden }
 .hero::before {
-  content: ""; position: absolute; z-index: -1; inset: 0 0 0 auto;
-  width: min(70%, 1060px); background: url(landscape.svg) right bottom / 100% 100% no-repeat;
-  mask-image: linear-gradient(90deg,transparent, #0002 12%, #000 39%);
+  content: ""; position: absolute; z-index: -1; bottom: 0; right: 0; height: 100%;
+  aspect-ratio: 760 / 320; max-width: 52%; background: url(landscape.svg) right bottom / contain no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 26%);
 }
 .hero .wrap { padding-block: 44px 47px }
 h1, h2, p { margin: 0 }
 h1 { font: 400 clamp(42px, 4.55vw, 68px)/1.15 var(--serif); letter-spacing: -.052em }
-.hero p { color: #4e5e54; margin: 11px 0 23px; font-size: 17px; max-width: 50% }
+.hero p { color: #d3e3df; margin: 11px 0 23px; font-size: 17px; max-width: 50% }
 .progress { gap: 14px; font-size: 14px; font-weight: 500; height: 26px }
-progress { appearance: none; width: 190px; height: 7px; border: 0; border-radius: 7px; overflow: hidden; background: #d8dfcf; color: var(--green) }
-progress::-webkit-progress-bar { background: #d8dfcf }
-progress::-webkit-progress-value { background: var(--green); border-radius: 7px }
-progress::-moz-progress-bar { background: var(--green) }
+progress { appearance: none; width: 190px; height: 7px; border: 0; border-radius: 7px; overflow: hidden; background: #48616b; color: #ffda90 }
+progress::-webkit-progress-bar { background: #48616b }
+progress::-webkit-progress-value { background: #ffda90; border-radius: 7px }
+progress::-moz-progress-bar { background: #ffda90 }
 #reset { gap: 4px; font-size: 13px }
 #reset svg { width: 15px }
+#reset:hover { color: #ffda90 }
+.hero :focus-visible { outline-color: #ffda90 }
 .toolbar { position: sticky; z-index: 2; top: 0; background: var(--paper) }
 .toolbar .row { padding-block: 28px 23px; justify-content: space-between; gap: 16px }
 #filters { gap: 9px }
@@ -98,7 +100,8 @@ dialog .close { position: absolute; top: 15px; right: 15px; width: 40px }
 .primary:hover { background: #184432; color: white }
 #sharing button:disabled { opacity: .5; cursor: default }
 .choices button:disabled { cursor: default; opacity: 1; box-shadow: none }
-#explore { display: inline-flex; align-items: center; min-height: 42px; border-radius: 30px; text-decoration: none; font-weight: 500 }
+#explore { background: #ffdfa1; color: #112d39; display: inline-flex; align-items: center; min-height: 42px; border-radius: 30px; text-decoration: none; font-weight: 500 }
+#explore:hover { background: #fff0cd }
 #sharing { width: min(94%, 480px) }
 #sharing p { margin: 12px 0 }
 #link { field-sizing: content; max-height: 8em; resize: none; background: var(--paper); overflow-wrap: anywhere; font-size: 14px }
@@ -120,7 +123,6 @@ form input, textarea { display: block; width: 100%; border-radius: 9px; border: 
   #filters { flex-wrap: wrap }
   #cards { scroll-margin-top: 150px; gap: 12px }
   article { padding: 17px }
-  .hero::before { width: 60%; top: 18%; mask-image: linear-gradient(90deg,transparent,black 46%), linear-gradient(transparent,black 20%); mask-composite: intersect }
   .hero p { max-width: 365px }
   .hero .wrap { padding-block: 31px }
   progress { width: 120px }
@@ -129,7 +131,7 @@ form input, textarea { display: block; width: 100%; border-radius: 9px; border: 
   #cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   header .row { height: 65px; gap: 14px }
   #help span:last-child { display: none }
-  .hero::before { width: 52%; top: 35% }
+  .hero::before { max-width: 48% }
   .toolbar { position: static }
   #filters button { font-size: 13px; min-height: 36px }
   #cards { scroll-margin-top: 12px }
@@ -146,8 +148,8 @@ form input, textarea { display: block; width: 100%; border-radius: 9px; border: 
   #sharing { padding: 24px 18px }
   #sharing h2 { font-size: 24px }
   #sharing .primary { padding: 0 14px }
-  .hero .wrap { padding-block: 24px 110px }
-  .hero::before { width: 100%; height: 126px; top: auto; mask-image: linear-gradient(transparent,black 35%) }
+  .hero .wrap { padding-block: 24px 42vw }
+  .hero::before { max-width: 100%; mask-image: none }
   .hero p { margin: 8px 0 13px; font-size: 15px; max-width: 330px }
   h1 { font-size: 9.1vw }
   #cards { grid-template-columns: minmax(0, 1fr) }
