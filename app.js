@@ -24,6 +24,7 @@ function save() {
 
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 for (const [key, label] of Object.entries(labels)) {
+  if (shared && key === 'unsorted') continue;
   const button = document.createElement('button');
   button.dataset.group = key;
   button.innerHTML = (groups[key] ? icon(key) : '') + label + ' <small></small>';
@@ -54,14 +55,18 @@ function makeCard(value) {
   card.querySelector('p').textContent = id > values.length ? description :
     description[0].toUpperCase() + description.slice(1) + '.';
 
-  if (shared) return card;
-  if (id > values.length) card.querySelector('button').onclick = () => openEditor(value);
+  if (!shared && id > values.length) card.querySelector('button').onclick = () => openEditor(value);
   card.insertAdjacentHTML('beforeend', `<div class="choices" role="group" aria-labelledby="value-${id}"></div>`);
   for (const [key, label] of Object.entries(groups)) {
     const button = document.createElement('button');
     button.dataset.group = key;
     button.setAttribute('aria-label', label);
     button.innerHTML = icon(key);
+    card.querySelector('.choices').append(button);
+    if (shared) {
+      button.disabled = true;
+      continue;
+    }
     button.onclick = () => {
       if (choices[id] === key) delete choices[id];
       else choices[id] = key;
@@ -74,14 +79,15 @@ function makeCard(value) {
         (sibling || $('#filters [aria-pressed=true]')).focus({preventScroll:true});
       }
     };
-    card.querySelector('.choices').append(button);
   }
   return card;
 }
 
 let deck;
 function buildDeck() {
-  deck = [...custom, ...values].map(value => ({ value, card: makeCard(value) }));
+  deck = [...custom, ...values]
+    .filter(value => !shared || choices[value.id])
+    .map(value => ({ value, card: makeCard(value) }));
   $('#cards').replaceChildren(...deck.map(item => item.card));
   update();
 }
@@ -108,7 +114,7 @@ function update(rewind = false) {
   $('progress').max = deck.length;
   $('progress').value = sorted;
   $('#count').textContent = sorted + ' of ' + deck.length + ' sorted';
-  $('#reset').hidden = !sorted;
+  $('#reset').hidden = shared || !sorted;
   $('#empty').hidden = shown > 0;
   $('#empty h2').textContent = query ? 'No values match your search' :
     filter === 'unsorted' ? 'All values sorted' : 'No values in this group yet';

@@ -20,12 +20,13 @@ function encodeSnapshot(items) {
 function decodeSnapshot(hash) {
   const match = /^#share=1\.([A-Za-z0-9_-]{28})(?:\.(.+))?$/.exec(hash);
   if (!match) throw new Error('Invalid link');
-  const items = [];
+  const choices = {};
+  const custom = [];
   for (const value of values) {
     const index = value.id - 1;
     const code = alphabet.indexOf(match[1][Math.floor(index / 3)]);
     const group = ratings[(code >> (4 - 2 * (index % 3))) & 3];
-    if (group) items.push({ value, group });
+    if (group) choices[value.id] = group;
   }
   if (match[2]) {
     const extras = JSON.parse(decodeURIComponent(match[2]));
@@ -36,87 +37,49 @@ function decodeSnapshot(hash) {
       if (!Object.hasOwn(groups, group) || typeof group !== 'string' ||
           typeof name !== 'string' || !name.trim() || name.length > 42 ||
           typeof description !== 'string' || description.length > 180) throw new Error('Invalid value');
-      items.push({ value: { id: values.length + index + 1, name, description }, group });
+      const id = values.length + index + 1;
+      custom.push({ id, name, description });
+      choices[id] = group;
     }
   }
-  if (!items.length) throw new Error('Empty link');
-  return items;
+  if (!Object.keys(choices).length) throw new Error('Empty link');
+  return { choices, custom };
 }
 
 function showSnapshot() {
   document.title = 'Shared values · Values Explorer';
-  for (const el of document.querySelectorAll('header button, .progress, .toolbar')) el.hidden = true;
+  for (const el of document.querySelectorAll('header button, .progress')) el.hidden = true;
   $('#explore').hidden = false;
-  let items;
   try {
-    items = decodeSnapshot(location.hash);
+    ({ choices, custom } = decodeSnapshot(location.hash));
   } catch {
+    $('.toolbar').hidden = true;
     $('h1').textContent = 'This link is invalid';
     $('.hero p').textContent = 'Ask the sender for a new link. Your own values are unchanged.';
     return;
   }
   $('h1').textContent = 'Shared values';
   $('.hero p').textContent = 'You’re viewing a read-only snapshot. Your own values are unchanged.';
-  $('#cards').classList.add('snapshot');
-  for (const [key, label] of Object.entries(groups)) {
-    const cards = items.filter(item => item.group === key);
-    if (!cards.length) continue;
-    const heading = document.createElement('h2');
-    heading.className = 'row';
-    heading.dataset.group = key;
-    heading.innerHTML = icon(key) + label + ' <small>' + cards.length + '</small>';
-    $('#cards').append(heading, ...cards.map(item => makeCard(item.value)));
-  }
+  buildDeck();
 }
 
 function setupSharing() {
   const dialog = $('#sharing');
-  const preview = $('#preview');
   const link = $('#link');
   const feedback = $('#feedback');
   const native = $('#native');
   const copy = $('#copy');
 
-  function refresh() {
-    const included = new Set([...dialog.querySelectorAll('input:checked')].map(input => input.value));
-    const items = [];
-    preview.replaceChildren();
-    for (const [group, label] of Object.entries(groups)) {
-      if (!included.has(group)) continue;
-      const selected = values.filter(value => choices[value.id] === group);
-      const extras = included.has('custom') ? custom.filter(value => choices[value.id] === group) : [];
-      if (!selected.length && !extras.length) continue;
-      const heading = document.createElement('strong');
-      heading.textContent = label;
-      preview.append(heading);
-      if (selected.length) preview.append(selected.map(value => value.name).join(', '));
-      for (const value of extras) {
-        const line = document.createElement('div');
-        line.textContent = value.name + (value.description ? ' — ' + value.description : '');
-        preview.append(line);
-      }
-      for (const value of [...selected, ...extras]) items.push({value, group});
-    }
-    if (!items.length) {
-      preview.textContent = Object.keys(choices).length
-        ? 'Choose a group with sorted values. For custom values, include their group too.'
-        : 'Sort a value first, then come back to share it.';
-    }
-    preview.scrollTop = 0;
-    $('#previewTitle').textContent = 'Preview · ' + items.length + (items.length === 1 ? ' value' : ' values');
+  $('#share').onclick = () => {
+    const items = deck.filter(({value}) => choices[value.id])
+      .map(({value}) => ({value, group: choices[value.id]}));
     link.value = items.length ? encodeSnapshot(items) : '';
     link.hidden = true;
     native.disabled = copy.disabled = !items.length;
-    feedback.textContent = '';
-  }
-
-  $('#share').onclick = () => {
-    for (const input of dialog.querySelectorAll('input[type=checkbox]')) input.checked = input.defaultChecked;
-    $('#options input[value=custom]').parentElement.hidden = !custom.some(value => choices[value.id]);
-    refresh();
+    $('#sharing p').hidden = !items.length;
+    feedback.textContent = items.length ? '' : 'Sort a value first, then come back to share it.';
     dialog.showModal();
   };
-  $('#options').onchange = refresh;
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(link.value);
