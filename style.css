@@ -32,7 +32,10 @@ header .row { height: 76px; gap: 30px }
 }
 .hero .wrap { padding-block: 44px 47px }
 h1, h2, p { margin: 0 }
-h1 { font: 400 clamp(42px, 4.55vw, 68px)/1.15 var(--serif); letter-spacing: -.052em }
+h1 { font: 400 clamp(42px, 4.55vw, 68px)/1.15 var(--serif); letter-spacing: -.052em; text-wrap: balance }
+@media (min-width: 961px) {
+  .hero:has(#explore[hidden]) h1 { font-size: min(3.85vw, 58px) }
+}
 .hero p { color: #d3e3df; margin: 11px 0 23px; font-size: 17px; max-width: 50% }
 .progress { gap: 14px; font-size: 14px; font-weight: 500; height: 26px }
 progress { appearance: none; width: 190px; height: 7px; border: 0; border-radius: 7px; overflow: hidden; background: #48616b; color: #ffda90 }
