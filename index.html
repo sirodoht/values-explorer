@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Values Explorer · Personal Values Card Sort</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="values.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap row">
+      <a href="#top" class="brand"><img src="logo.svg" alt="" width="36" height="36">Values Explorer</a>
+      <button id="help" aria-label="How it works"><span data-icon="help"></span><span>How it works</span></button>
+      <button id="add" class="outline"><span data-icon="plus"></span>Add value</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>What matters to <em>you?</em></h1>
+        <p>Sort each card by how important the value is to you.</p>
+        <div class="progress row">
+          <progress aria-label="Values sorted" value="0" max="83"></progress>
+          <span id="count"></span>
+          <button id="reset" hidden><span data-icon="reset"></span>Reset</button>
+        </div>
+      </div>
+    </section>
+    <div class="toolbar">
+      <div class="wrap row">
+        <div id="filters" role="group" aria-label="Filter cards"></div>
+        <label class="search"><span data-icon="search"></span><input type="search" id="search" aria-label="Search values" placeholder="Search values" autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="wrap">
+      <p id="warning" hidden>Browser storage is unavailable. Changes will only last while this page is open.</p>
+      <div id="cards"></div>
+      <div id="empty" hidden><h2></h2><button class="primary" id="showAll">Show all values</button></div>
+      <div role="status" class="sr" id="status"></div>
+    </div>
+  </main>
+  <footer class="wrap">
+    Adapted from the <a href="valuescardsort_0.pdf" target="_blank" rel="noopener">Personal Values Card Sort</a>
+    · University of New Mexico, 2001 · Public domain
+  </footer>
+  <dialog id="guide" aria-labelledby="how">
+    <button class="close" aria-label="Close" data-icon="close"></button>
+    <h2 id="how">How it works</h2>
+    <p>Think about what matters to you today. Choose one symbol on each card.</p>
+    <div id="legend"></div>
+    <p>Select a different symbol to move a card, or select the same one again to unsort it. Use the filters to review a group or see what’s left.</p>
+    <p>Your choices stay in this browser. You can add your own values and reset your sorting at any time.</p>
+    <button class="primary done">Got it</button>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <button class="close" aria-label="Close" data-icon="close"></button>
+    <form>
+      <h2 id="editorTitle">Add a value</h2>
+      <label>Value<input name="title" maxlength="42" placeholder="e.g. Curiosity" required pattern=".*\S.*" autofocus></label>
+      <label>What it means to you (optional)<textarea name="description" rows="3" maxlength="180" placeholder="To keep asking questions"></textarea></label>
+      <div class="row actions"><button id="remove" type="button" hidden>Delete value</button><button class="primary">Add value</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="question">
+    <h2 id="question"></h2>
+    <p></p>
+    <form method="dialog" class="row actions">
+      <button value="cancel" autofocus>Cancel</button><button value="ok" class="primary"></button>
+    </form>
+  </dialog>
+  <noscript>Enable JavaScript to explore the cards.</noscript>
+</body>
+</html>
