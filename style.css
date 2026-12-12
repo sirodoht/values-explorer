@@ -66,8 +66,8 @@ h2 { font: 400 28px/1.18 var(--serif); letter-spacing: -.035em }
 article h2 { margin: 14px 0 5px; font-size: clamp(23px, 1.9vw, 28px) }
 article p { color: var(--muted); font-size: 15px; line-height: 1.45; margin: 0 0 21px; min-height: 2.9em }
 .choices { display: flex; gap: 8px; margin-top: auto }
-[data-group="very"] { --tone: #327456; --tint: #e7f2e9 }
-[data-group="important"] { --tone: #a37220; --tint: #fcf2d9 }
+[data-group="very"] { --tone: #a37220; --tint: #fcf2d9 }
+[data-group="important"] { --tone: #327456; --tint: #e7f2e9 }
 [data-group="less"] { --tone: #687785; --tint: #edf0f3 }
 [data-group] svg { color: var(--tone) }
 .choices button { position: relative; background: var(--tint); flex: 1; border-radius: 9px; min-height: 38px }

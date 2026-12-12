@@ -8,8 +8,8 @@ const paths = {
   reset: 'M3 4v6h6M3 10a9 9 0 1 1 2 8',
   search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
   edit: 'M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1ZM15 5l4 4',
-  very: 'M12 21 3.8 13A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 20.2 13Z',
-  important: 'M12 2.4 15 8.6 22 9.6 17 14.5 18.2 21.5 12 18.2 5.8 21.5 7 14.5 2 9.6 9 8.6Z',
+  plainHeart: 'M12 21 3.8 13A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 20.2 13Z',
+  star: 'M12 2.4 15 8.6 22 9.6 17 14.5 18.2 21.5 12 18.2 5.8 21.5 7 14.5 2 9.6 9 8.6Z',
   less: 'M5 12H19',
   heart: 'M12 22 4 14A4.9 4.9 0 0 1 12 8.5 4.9 4.9 0 0 1 20 14ZM12 1v2M5 2.4l1.3 1.7M19 2.4l-1.3 1.7',
   target: 'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l6-6M17 7V4l4-3v3h2l-3 3Z',
@@ -38,13 +38,13 @@ const paths = {
 };
 
 const illustrations = [
-  'heart target cup peak shine crown bird bloom very flag',
+  'heart target cup peak shine crown bird bloom plainHeart flag',
   'wave home rings heart gift people smile shine shield flag',
-  'leaf bolt rings important home bolt wave bird people smile',
+  'leaf bolt rings star home bolt wave bird people smile',
   'gift bloom sun sprout heart people shield sun leaf smile',
-  'bird flag moon rings balance book wave heart very cup',
+  'bird flag moon rings balance book wave heart plainHeart cup',
   'bloom balance rings bolt sprout sun book heart smile people',
-  'crown compass balance target shield peak heart very shield target',
+  'crown compass balance target shield peak heart plainHeart shield target',
   'sun book gift heart leaf moon bloom home people book',
   'shield gift bird',
 ].join(' ').split(' ');
@@ -55,6 +55,8 @@ const palettes = [
 ];
 
 function icon(key) {
+  if (key === 'very') key = 'star';
+  if (key === 'important') key = 'plainHeart';
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[key]}"/></svg>`;
 }
