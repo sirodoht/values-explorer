@@ -2,8 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-files=(index.html style.css app.js icons.js values.js landscape.svg logo.svg valuescardsort_0.pdf)
-for file in app.js icons.js values.js; do
+files=(index.html style.css app.js share.js icons.js values.js landscape.svg logo.svg valuescardsort_0.pdf)
+for file in app.js share.js icons.js values.js; do
     node --check "$file"
 done
 

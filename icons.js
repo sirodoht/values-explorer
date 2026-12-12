@@ -1,6 +1,8 @@
 // Local line drawings, on a 24 × 24 grid.
 const paths = {
   plus: 'M5 12h14M12 5v14',
+  share: 'M12 15V2m-5 5 5-5 5 5M5 10H3v10q0 1 1 1h16q1 0 1-1V10h-2',
+  copy: 'M9 8h10q2 0 2 2v10q0 2-2 2H9q-2 0-2-2V10q0-2 2-2ZM16 5V4q0-2-2-2H5Q3 2 3 4v10q0 2 2 2',
   close: 'M6 6l12 12M6 18L18 6',
   help: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17h.01',
   reset: 'M3 4v6h6M3 10a9 9 0 1 1 2 8',

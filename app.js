@@ -7,14 +7,13 @@ let choices = {};
 let custom = [];
 let editing = null;
 
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (saved) ({ choices, custom } = saved);
-} catch {
-  $('#warning').hidden = false;
-}
+const shared = location.hash.startsWith('#share');
+window.addEventListener('hashchange', () => {
+  if (shared || location.hash.startsWith('#share')) location.reload();
+});
 
 function save() {
+  if (shared) return;
   try {
     localStorage.setItem(storageKey, JSON.stringify({ choices, custom }));
     $('#warning').hidden = true;
@@ -47,16 +46,17 @@ function makeCard(value) {
   card.innerHTML = `
     <div class="row">
       <span class="symbol" style="--tone:${tone};--tint:${tint}">${icon(art)}</span>
-      ${id > values.length ? '<button aria-label="Edit value">' + icon('edit') + '</button>'
-        : '<span class="number">' + String(id).padStart(2,'0') + '</span>'}
+      ${id <= values.length ? '<span class="number">' + String(id).padStart(2,'0') + '</span>'
+        : shared ? '' : '<button aria-label="Edit value">' + icon('edit') + '</button>'}
     </div>
-    <h2 id="value-${id}"></h2><p></p>
-    <div class="choices" role="group" aria-labelledby="value-${id}"></div>`;
-  if (id > values.length) card.querySelector('button').onclick = () => openEditor(value);
+    <h2 id="value-${id}"></h2><p></p>`;
   card.querySelector('h2').textContent = name;
   card.querySelector('p').textContent = id > values.length ? description :
     description[0].toUpperCase() + description.slice(1) + '.';
 
+  if (shared) return card;
+  if (id > values.length) card.querySelector('button').onclick = () => openEditor(value);
+  card.insertAdjacentHTML('beforeend', `<div class="choices" role="group" aria-labelledby="value-${id}"></div>`);
   for (const [key, label] of Object.entries(groups)) {
     const button = document.createElement('button');
     button.dataset.group = key;
@@ -181,4 +181,15 @@ $('#remove').onclick = () => confirmChange('Delete value?',
     buildDeck();
   });
 
-buildDeck();
+if (shared) {
+  showSnapshot();
+} else {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved) ({ choices, custom } = saved);
+  } catch {
+    $('#warning').hidden = false;
+  }
+  buildDeck();
+  setupSharing();
+}

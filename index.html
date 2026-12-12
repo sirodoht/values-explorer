@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="values.js"></script>
   <script defer src="icons.js"></script>
+  <script defer src="share.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -16,7 +17,8 @@
     <div class="wrap row">
       <a href="#top" class="brand"><img src="logo.svg" alt="" width="36" height="36">Values Explorer</a>
       <button id="help" aria-label="How it works"><span data-icon="help"></span><span>How it works</span></button>
-      <button id="add" class="outline"><span data-icon="plus"></span>Add value</button>
+      <button id="add" class="outline" aria-label="Add value"><span data-icon="plus"></span><span>Add value</span></button>
+      <button id="share" class="primary" aria-haspopup="dialog"><span data-icon="share"></span>Share</button>
     </div>
   </header>
   <main>
@@ -24,6 +26,7 @@
       <div class="wrap">
         <h1>Reflect on what matters to you</h1>
         <p>Assign importance to each value. Consider and reflect between existing values (how we are today) and aspirational values (how we would like to be).</p>
+        <a id="explore" class="primary" href="#top" hidden>Explore your own values</a>
         <div class="progress row">
           <progress aria-label="Values sorted" value="0" max="83"></progress>
           <span id="count"></span>
@@ -54,8 +57,27 @@
     <p>Think about what matters to you today. Choose one symbol on each card.</p>
     <div id="legend"></div>
     <p>Select a different symbol to move a card, or select the same one again to unsort it. Use the filters to review a group or see what’s left.</p>
-    <p>Your choices stay in this browser. You can add your own values and reset your sorting at any time.</p>
+    <p>Your choices stay in this browser unless you share a link. You can add your own values and reset your sorting at any time.</p>
     <button class="primary done">Got it</button>
+  </dialog>
+  <dialog id="sharing" aria-labelledby="shareTitle">
+    <button class="close" aria-label="Close" data-icon="close"></button>
+    <h2 id="shareTitle">Share your values</h2>
+    <p>Anyone with the link can see the values below. Later changes won’t update the link.</p>
+    <div id="options">
+      <label><input type="checkbox" value="very" checked><span data-icon="very" data-group="very"></span>Very important</label>
+      <label><input type="checkbox" value="important" checked><span data-icon="important" data-group="important"></span>Important</label>
+      <label><input type="checkbox" value="less"><span data-icon="less" data-group="less"></span>Not important</label>
+      <label><input type="checkbox" value="custom"><span data-icon="shine"></span>Include custom values and descriptions</label>
+    </div>
+    <h3 id="previewTitle">Preview</h3>
+    <div id="preview" aria-labelledby="previewTitle" role="region" tabindex="0"></div>
+    <input id="link" aria-label="Shareable link" readonly hidden>
+    <div id="feedback" role="status"></div>
+    <div class="row actions">
+      <button id="native" class="outline" hidden><span data-icon="share"></span>Share…</button>
+      <button id="copy" class="primary"><span data-icon="copy"></span>Copy link</button>
+    </div>
   </dialog>
   <dialog id="editor" aria-labelledby="editorTitle">
     <button class="close" aria-label="Close" data-icon="close"></button>
