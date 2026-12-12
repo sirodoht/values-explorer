@@ -1,0 +1,4 @@
+values.01z.io {
+	root * /var/www/values-explorer
+	file_server
+}
